@@ -8,18 +8,17 @@ import {
 } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { sizes } from "@/constants/sizes";
+import { CustomText } from "@/components/ui";
+
+
 
 const LogoImage = require("@/assets/images/logo.png");
 
 const HomeScreen = () => {
-  //  View
-  //  Text
-  //  Pressable
-  //  TouchableOpacity
-  //  Image
-  //  ScrollView
-  //  SafeAreaView
-
+  // TextInput
+  // Activity
+const {width,height} = sizes.screen
   function handlePress(type: "next" | "skip") {
     switch (type) {
       case "next":
@@ -39,14 +38,20 @@ const HomeScreen = () => {
         source={{
           uri: "https://images.pexels.com/photos/31995481/pexels-photo-31995481.jpeg",
         }}
-        style={styles.image}
+        style={[styles.image,{
+          height,
+          position:'absolute',
+          width
+          
+        }]}
       />
+      <View style={styles.overLay}/>
       <View style={styles.textContainer}>
-        <Text style={styles.largeText}>All your favorites</Text>
-        <Text style={styles.smallText}>
+        <CustomText fontSize="3xl" fontFamily="extrabold" style={{color:"#fff"}}> All your favorites</CustomText>
+        <CustomText>
           Get all your loved foods in one once place, you just place the orer we
           do the rest
-        </Text>
+        </CustomText>
         <View style={styles.indicatorContainer}>
           {[...Array(4).keys()].map((_, index) => (
             <View
@@ -85,11 +90,13 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: "center",
     gap: 40,
+    justifyContent:'center'
   },
   logo: {
     width: 120,
     height: 30,
     resizeMode: "contain",
+    zIndex:100
   },
   image: {
     width: 350,
@@ -99,11 +106,12 @@ const styles = StyleSheet.create({
   },
   largeText: {
     fontSize: 24,
-    fontWeight: "bold",
     textAlign: "center",
+    fontFamily: 'extrabold',
+    color:'white'
   },
   smallText: {
-    color: "#646982",
+    color: "lightgray",
     fontSize: 16,
     textAlign: "center",
   },
@@ -134,6 +142,12 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
   },
+  overLay:{
+    position:'absolute',
+    inset:0,
+    backgroundColor:'black',
+    opacity:0.7,
+  }
 });
 
 export default HomeScreen;
