@@ -8,6 +8,7 @@ interface CustomTextProps {
   style?: TextStyle;
   fontSize?: FontSize;
   fontFamily?: FontFamily;
+  color?: string;
 }
 
 const CustomText = ({
@@ -15,14 +16,15 @@ const CustomText = ({
   children,
   fontSize = "md",
   fontFamily = "regular",
+  color= theme.colors.black
 }: CustomTextProps) => {
   return (
     <Text
       style={{
         fontFamily,
         fontSize: theme.sizes.text[fontSize],
-        ...style,
-        color:'#fff'
+        color: color,
+        ...style
       }}
     >
       {children}

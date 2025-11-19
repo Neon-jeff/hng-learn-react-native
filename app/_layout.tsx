@@ -14,18 +14,18 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    regular:Manrope_400Regular,
+    regular: Manrope_400Regular,
     medium: Manrope_500Medium,
     semibold: Manrope_600SemiBold,
     bold: Manrope_700Bold,
-    extrabold:Manrope_800ExtraBold
+    extrabold: Manrope_800ExtraBold,
   });
   useEffect(() => {
     if (loaded) {
       SplashScreen.hideAsync();
     }
   }, [loaded]);
-  
+
   if (!loaded && !error) {
     return null;
   }
@@ -34,6 +34,9 @@ export default function RootLayout() {
       screenOptions={{
         headerShown: false,
       }}
-    />
+    >
+      <Stack.Screen name="index" />
+      <Stack.Screen name="todo-list" />
+    </Stack>
   );
 }

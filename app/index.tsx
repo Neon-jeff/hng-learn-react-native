@@ -10,15 +10,14 @@ import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { sizes } from "@/constants/sizes";
 import { CustomText } from "@/components/ui";
-
-
+import { Redirect, router } from "expo-router";
 
 const LogoImage = require("@/assets/images/logo.png");
 
 const HomeScreen = () => {
   // TextInput
   // Activity
-const {width,height} = sizes.screen
+  const { width, height } = sizes.screen;
   function handlePress(type: "next" | "skip") {
     switch (type) {
       case "next":
@@ -29,7 +28,13 @@ const {width,height} = sizes.screen
         break;
     }
   }
-  // RCTView,
+  function navigateToTodoList() {
+    router.push("/todo-list");
+  }
+
+  if (true) {
+    return <Redirect href={"/todo-list"} />;
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -38,16 +43,25 @@ const {width,height} = sizes.screen
         source={{
           uri: "https://images.pexels.com/photos/31995481/pexels-photo-31995481.jpeg",
         }}
-        style={[styles.image,{
-          height,
-          position:'absolute',
-          width
-          
-        }]}
+        style={[
+          styles.image,
+          {
+            height,
+            position: "absolute",
+            width,
+          },
+        ]}
       />
-      <View style={styles.overLay}/>
+      <View style={styles.overLay} />
       <View style={styles.textContainer}>
-        <CustomText fontSize="3xl" fontFamily="extrabold" style={{color:"#fff"}}> All your favorites</CustomText>
+        <CustomText
+          fontSize="3xl"
+          fontFamily="extrabold"
+          style={{ color: "#fff" }}
+        >
+          {" "}
+          All your favorites
+        </CustomText>
         <CustomText>
           Get all your loved foods in one once place, you just place the orer we
           do the rest
@@ -70,9 +84,9 @@ const {width,height} = sizes.screen
         <TouchableOpacity
           style={styles.button}
           activeOpacity={0.5}
-          onPress={() => handlePress("next")}
+          onPress={navigateToTodoList}
         >
-          <Text style={styles.buttonText}>NEXT</Text>
+          <Text style={styles.buttonText}>OPEN TODO APP</Text>
         </TouchableOpacity>
         <Pressable onPress={() => handlePress("skip")}>
           <Text>Skip</Text>
@@ -90,13 +104,13 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: "center",
     gap: 40,
-    justifyContent:'center'
+    justifyContent: "center",
   },
   logo: {
     width: 120,
     height: 30,
     resizeMode: "contain",
-    zIndex:100
+    zIndex: 100,
   },
   image: {
     width: 350,
@@ -107,8 +121,8 @@ const styles = StyleSheet.create({
   largeText: {
     fontSize: 24,
     textAlign: "center",
-    fontFamily: 'extrabold',
-    color:'white'
+    fontFamily: "extrabold",
+    color: "white",
   },
   smallText: {
     color: "lightgray",
@@ -142,12 +156,12 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#fff",
   },
-  overLay:{
-    position:'absolute',
-    inset:0,
-    backgroundColor:'black',
-    opacity:0.7,
-  }
+  overLay: {
+    position: "absolute",
+    inset: 0,
+    backgroundColor: "black",
+    opacity: 0.7,
+  },
 });
 
 export default HomeScreen;
