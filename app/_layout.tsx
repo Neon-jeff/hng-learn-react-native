@@ -9,6 +9,7 @@ import {
 } from "@expo-google-fonts/manrope";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { TodoContextProvider } from "@/context/todo-context";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -30,13 +31,17 @@ export default function RootLayout() {
     return null;
   }
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-      }}
-    >
-      <Stack.Screen name="index" />
-      <Stack.Screen name="todo-list" />
-    </Stack>
+    <TodoContextProvider>
+      
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="todo-list" />
+
+      </Stack>
+    </TodoContextProvider>
   );
 }

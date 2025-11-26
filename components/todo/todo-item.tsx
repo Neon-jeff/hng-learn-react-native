@@ -1,35 +1,39 @@
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import React from "react";
 import { TodoItemType } from "./types";
 import { CustomText } from "../ui";
-import { Checkbox } from "expo-checkbox";
 import { theme } from "@/constants/theme";
-import { Activity } from "iconsax-react-nativejs";
+import { Activity, Trash } from "iconsax-react-nativejs";
+import { useTodoContext } from "@/context/todo-context";
 
 const TodoItem = ({ todo }: { todo: TodoItemType }) => {
+  const {removeTodo} = useTodoContext()
   return (
     <View style={styles.container}>
       <View style={styles.subContainer}>
         <Activity />
         <View style={styles.textContainer}>
-          <CustomText fontSize="xl" fontFamily="medium">
+          <CustomText fontSize="lg" fontFamily="medium">
             {todo.title}
           </CustomText>
           <CustomText
             color={theme.colors.gray[400]}
+            fontSize="sm"
           >
             {todo.description}
           </CustomText>
           <CustomText
-            color={theme.colors.gray[200]}
+            color={theme.colors.gray[400]}
             style={styles.dateText}
-            fontSize="md"
+            fontSize="sm"
           >
             {todo.created}
           </CustomText>
         </View>
       </View>
-      <Checkbox value={todo.completed} style={styles.checkbox} />
+      <Pressable onPress={() => removeTodo(todo.id)}>
+        <Trash/>
+      </Pressable>
     </View>
   );
 };
@@ -44,6 +48,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     flexDirection: "row",
     justifyContent: "space-between",
+    gap: theme.sizes.spacing.xl,
 
   },
   subContainer: {

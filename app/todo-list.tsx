@@ -7,12 +7,13 @@ import { theme } from "@/constants/theme";
 import { CustomText } from "@/components/ui";
 import { Add } from "iconsax-react-nativejs";
 import { todoItems } from "@/mock";
+import { useTodoContext } from "@/context/todo-context";
 
 const TodoListApp = () => {
   // TextInput
   // ScrollView
   // Flatlist
-  const [todos, setTodos] = React.useState<TodoItemType[]>(todoItems);
+  const {todos} = useTodoContext()
   const [isFormVisible, setIsFormVisible] = React.useState<boolean>(false);
 
   function closeTodoForm() {
@@ -21,8 +22,7 @@ const TodoListApp = () => {
   function openTodoForm() {
     setIsFormVisible(true);
   }
-  function handleCreateTodo(todo: TodoItemType) {
-    setTodos((prevTodos) => [...prevTodos, todo]);
+  function handleCreateTodo() {
     closeTodoForm();
   }
 

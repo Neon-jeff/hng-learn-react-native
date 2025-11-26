@@ -5,13 +5,15 @@ import { CustomText, InputField } from "../ui";
 import { TodoItemType } from "./types";
 import * as Crypto from "expo-crypto";
 import Animated, { SlideInDown } from 'react-native-reanimated'
+import { useTodoContext } from "@/context/todo-context";
 
 interface CreateTodoProps {
-  onCreateTodo: (todoItem: TodoItemType) => void;
+  onCreateTodo: () => void;
   onCancel: () => void;
 }
 
 const CreateTodo = ({ onCreateTodo, onCancel }: CreateTodoProps) => {
+  const {addTodo} = useTodoContext()
   const [todo, setTodo] = React.useState<Partial<TodoItemType>>({
     title: "",
     description: "",
@@ -34,7 +36,9 @@ const CreateTodo = ({ onCreateTodo, onCancel }: CreateTodoProps) => {
       id: Crypto.randomUUID(),
       created: now.toLocaleDateString()
     };
-    onCreateTodo(todoItem);
+    addTodo(todoItem)
+    
+    onCreateTodo();
   }
 
   return (
