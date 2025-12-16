@@ -1,16 +1,16 @@
+import { CustomText } from "@/components/ui";
+import { sizes } from "@/constants/sizes";
+import { router } from "expo-router";
+import React from "react";
 import {
-  View,
+  Image,
+  Pressable,
+  StyleSheet,
   Text,
   TouchableOpacity,
-  Image,
-  StyleSheet,
-  Pressable,
+  View,
 } from "react-native";
-import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { sizes } from "@/constants/sizes";
-import { CustomText } from "@/components/ui";
-import { Redirect, router } from "expo-router";
 
 const LogoImage = require("@/assets/images/logo.png");
 
@@ -29,11 +29,7 @@ const HomeScreen = () => {
     }
   }
   function navigateToTodoList() {
-    router.push("/todo-list");
-  }
-
-  if (true) {
-    return <Redirect href={"/todo-list"} />;
+    router.push("/home");
   }
 
   return (

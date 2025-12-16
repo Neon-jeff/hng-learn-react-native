@@ -10,6 +10,9 @@ import {
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { TodoContextProvider } from "@/context/todo-context";
+import { TouchableOpacity, View } from "react-native";
+import { CustomText } from "@/components/ui";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,6 +24,7 @@ export default function RootLayout() {
     bold: Manrope_700Bold,
     extrabold: Manrope_800ExtraBold,
   });
+  const { top } = useSafeAreaInsets();
   useEffect(() => {
     if (loaded) {
       SplashScreen.hideAsync();
@@ -32,15 +36,24 @@ export default function RootLayout() {
   }
   return (
     <TodoContextProvider>
-      
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="todo-list" />
-
+      <Stack>
+        <Stack.Screen
+          name="index"
+          options={{ headerShown: true, headerTitle: "My Index Screen" }}
+        />
+        <Stack.Screen
+          name="todo-list"
+          options={{
+            animation: "fade",
+          }}
+        />
+        <Stack.Screen
+          name="home"
+          options={{
+            headerTitle: "Home Page",
+            animation: "fade",
+          }}
+        />
       </Stack>
     </TodoContextProvider>
   );
