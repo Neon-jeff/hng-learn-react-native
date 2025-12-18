@@ -1,3 +1,4 @@
+import "../global.css";
 import { Stack } from "expo-router";
 import {
   Manrope_400Regular,
@@ -9,12 +10,14 @@ import {
 } from "@expo-google-fonts/manrope";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-import { TodoContextProvider } from "@/context/todo-context";
-import { TouchableOpacity, View } from "react-native";
-import { CustomText } from "@/components/ui";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ReactQueryClientProvider } from "@/components/providers";
 
 SplashScreen.preventAutoHideAsync();
+
+if (__DEV__) {
+  require("../lib/reactoton-config");
+}
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -35,26 +38,18 @@ export default function RootLayout() {
     return null;
   }
   return (
-    <TodoContextProvider>
-      <Stack>
+    <ReactQueryClientProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
         <Stack.Screen
           name="index"
           options={{ headerShown: true, headerTitle: "My Index Screen" }}
         />
-        <Stack.Screen
-          name="todo-list"
-          options={{
-            animation: "fade",
-          }}
-        />
-        <Stack.Screen
-          name="home"
-          options={{
-            headerTitle: "Home Page",
-            animation: "fade",
-          }}
-        />
+        <Stack.Screen name="(tabs)/" />
       </Stack>
-    </TodoContextProvider>
+    </ReactQueryClientProvider>
   );
 }

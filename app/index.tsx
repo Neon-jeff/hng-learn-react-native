@@ -1,3 +1,4 @@
+import { HomeIcon } from "@/assets/icons";
 import { CustomText } from "@/components/ui";
 import { sizes } from "@/constants/sizes";
 import { router } from "expo-router";
@@ -29,7 +30,7 @@ const HomeScreen = () => {
     }
   }
   function navigateToTodoList() {
-    router.push("/home");
+    router.push("/(tabs)/home");
   }
 
   return (
@@ -78,7 +79,7 @@ const HomeScreen = () => {
       </View>
       <View style={styles.bottomContainer}>
         <TouchableOpacity
-          style={styles.button}
+          className="bg-red-400 p-4 rounded-full w-full items-center"
           activeOpacity={0.5}
           onPress={navigateToTodoList}
         >

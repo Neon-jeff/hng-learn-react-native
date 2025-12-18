@@ -1,5 +1,5 @@
 export const colors = {
-  main: "#FF7622",
+  main: "#FE554A",
   gray: {
     50: "#eeeff4",
     100: "#e5e5e5",
@@ -10,4 +10,5 @@ export const colors = {
   },
   white: "#fff",
   black: "#000",
+  background:"#F8FBFF"
 } as const;

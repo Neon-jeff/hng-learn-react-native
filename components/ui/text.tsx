@@ -2,13 +2,14 @@ import { Text, TextStyle } from "react-native";
 import React from "react";
 import { theme } from "@/constants/theme";
 import { FontFamily, FontSize } from "@/constants/types";
+import { cn } from "@/lib/utils";
 
 interface CustomTextProps {
   children: React.ReactNode;
   style?: TextStyle;
   fontSize?: FontSize;
   fontFamily?: FontFamily;
-  color?: string;
+  className?: string;
 }
 
 const CustomText = ({
@@ -16,16 +17,16 @@ const CustomText = ({
   children,
   fontSize = "md",
   fontFamily = "regular",
-  color= theme.colors.black
+  className
 }: CustomTextProps) => {
   return (
     <Text
       style={{
         fontFamily,
         fontSize: theme.sizes.text[fontSize],
-        color: color,
-        ...style
+        ...style,
       }}
+      className={cn('text-black',className)}
     >
       {children}
     </Text>
